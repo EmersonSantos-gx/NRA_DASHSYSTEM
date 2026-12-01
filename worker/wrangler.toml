@@ -1,0 +1,17 @@
+name = "nra-api-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+binding = "R2_ANEXOS"
+bucket_name = "nra-anexos"
+
+[[queues.producers]]
+binding = "NRA_QUEUE"
+queue = "gxbank"
+
+[[queues.consumers]]
+queue = "gxbank"
+max_batch_size = 10
+max_batch_timeout = 5
